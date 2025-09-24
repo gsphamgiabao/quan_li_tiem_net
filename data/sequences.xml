@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+	<record id="seq_net_management_computer" model="ir.sequence">
+			<field name="name">Computer</field>
+			<field name="code">net.management.computer</field>
+			<field name="prefix">PC%(y)s%(month)s-</field>
+			<field name="padding">4</field>
+		</record>
+		<record id="seq_net_management_service" model="ir.sequence">
+			<field name="name">Service</field>
+			<field name="code">net.management.service</field>
+			<field name="prefix">SV%(y)s%(month)s-</field>
+			<field name="padding">4</field>
+		</record>
+		<record id="seq_net_management_session" model="ir.sequence">
+			<field name="name">Session</field>
+			<field name="code">net.management.session</field>
+			<field name="prefix">SE%(y)s%(month)s-</field>
+			<field name="padding">4</field>
+	</record>
+        <!-- Sequence cho nhân viên -->
+        <record id="seq_net_management_employee" model="ir.sequence">
+            <field name="name">Net Management Employee</field>
+            <field name="code">net.management.employee</field>
+            <field name="prefix">NV</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequence cho chi tiêu -->
+        <record id="seq_net_management_expense" model="ir.sequence">
+            <field name="name">Net Management Expense</field>
+            <field name="code">net.management.expense</field>
+            <field name="prefix">CT</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequence cho thu nhập -->
+        <record id="seq_net_management_income" model="ir.sequence">
+            <field name="name">Net Management Income</field>
+            <field name="code">net.management.income</field>
+            <field name="prefix">TN</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequence cho log bảo mật -->
+        <record id="seq_net_management_security_log" model="ir.sequence">
+            <field name="name">Net Management Security Log</field>
+            <field name="code">net.management.security.log</field>
+            <field name="prefix">LOG</field>
+            <field name="padding">8</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+</odoo>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+		<record id="computer_form_view" model="ir.ui.view">
+			<field name="name">computer.form.view</field>
+			<field name="model">net.management.computer</field>
+			<field name="arch" type="xml">
+				<form>
+					<header>
+						<button name="action_start_maintenance" type="object" string="Bảo trì" class="btn-warning" invisible="status != 'available'"/>
+						<button name="action_end_maintenance" type="object" string="Kết thúc bảo trì" class="btn-success" invisible="status != 'maintenance'"/>
+						<button name="action_turn_off" type="object" string="Tắt máy" class="btn-secondary" invisible="status in ['offline', 'maintenance']"/>
+						<button name="action_turn_on" type="object" string="Bật máy" class="btn-primary" invisible="status != 'offline'"/>
+						<field name="status" widget="statusbar" options="{'clickable': '1'}"/>
+					</header>
+					<sheet>
+						<div class="oe_title">
+							<label for="name"/>
+							<h1>
+								<field name="name" placeholder="Nhập tên máy"/>
+							</h1>
+						</div>
+						<group>
+							<group>
+								<field name="computer_code"/>
+								<field name="location"/>
+								<field name="computer_type"/>
+								<field name="hourly_rate"/>
+							</group>
+							<group>
+								<field name="purchase_date"/>
+								<field name="warranty_expiry"/>
+								<field name="total_sessions"/>
+								<field name="total_revenue"/>
+							</group>
+						</group>
+						<notebook>
+							<page string="Mô tả">
+								<field name="description"/>
+							</page>
+							<page string="Phiên hiện tại" invisible="not current_session_id">
+								<field name="current_session_id" readonly="1"/>
+							</page>
+						</notebook>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+		<record id="computer_list_view" model="ir.ui.view">
+			<field name="name">computer.list.view</field>
+			<field name="model">net.management.computer</field>
+			<field name="arch" type="xml">
+				<list>
+					<field name="name"/>
+					<field name="computer_code"/>
+					<field name="location"/>
+					<field name="computer_type"/>
+					<field name="status" decoration-danger="status == 'maintenance'" decoration-success="status == 'available'"/>
+					<field name="hourly_rate"/>
+					<field name="total_sessions"/>
+					<field name="total_revenue"/>
+				</list>
+			</field>
+		</record>
+
+		<record id="computer_search_view" model="ir.ui.view">
+			<field name="name">computer.search.view</field>
+			<field name="model">net.management.computer</field>
+			<field name="arch" type="xml">
+				<search>
+					<field name="name"/>
+					<field name="computer_code"/>
+					<field name="location"/>
+					<separator/>
+					<filter name="available" string="Sẵn sàng" domain="[('status', '=', 'available')]"/>
+					<filter name="in_use" string="Đang sử dụng" domain="[('status', '=', 'in_use')]"/>
+					<filter name="maintenance" string="Bảo trì" domain="[('status', '=', 'maintenance')]"/>
+					<filter name="offline" string="Tắt máy" domain="[('status', '=', 'offline')]"/>
+					<separator/>
+					<filter name="gaming" string="Gaming" domain="[('computer_type', '=', 'gaming')]"/>
+					<filter name="vip" string="VIP" domain="[('computer_type', '=', 'vip')]"/>
+					<group expand="0" string="Group By">
+						<filter name="group_status" string="Trạng thái" context="{'group_by':'status'}"/>
+						<filter name="group_type" string="Loại máy" context="{'group_by':'computer_type'}"/>
+						<filter name="group_location" string="Vị trí" context="{'group_by':'location'}"/>
+					</group>
+				</search>
+			</field>
+		</record>
+</odoo>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+		<record id="expense_form_view" model="ir.ui.view">
+			<field name="name">expense.form.view</field>
+			<field name="model">net.management.expense</field>
+			<field name="arch" type="xml">
+				<form>
+					<header>
+						<button name="action_confirm" type="object" string="Xác nhận" class="btn-primary" invisible="state != 'draft'"/>
+						<button name="action_pay" type="object" string="Thanh toán" class="btn-success" invisible="state != 'confirmed'"/>
+						<button name="action_cancel" type="object" string="Hủy" class="btn-danger" invisible="state not in ['draft', 'confirmed']"/>
+						<button name="action_draft" type="object" string="Đặt về nháp" class="btn-secondary" invisible="state != 'cancelled'"/>
+						<field name="state" widget="statusbar" statusbar_visible="draft,confirmed,paid"/>
+					</header>
+					<sheet>
+						<div class="oe_title">
+							<label for="name"/>
+							<h1>
+								<field name="name" placeholder="Nhập tên khoản chi"/>
+							</h1>
+						</div>
+						<group>
+								<field name="expense_code"/>
+								<field name="date"/>
+								<field name="category"/>
+								<field name="payment_method"/>
+								<field name="amount"/>
+								<field name="receipt_reference"/>
+								<field name="employee_id"/>
+								<field name="currency_id" invisible="1"/>
+						</group>
+						<notebook>
+							<page string="Mô tả chi tiết">
+								<field name="description"/>
+							</page>
+						</notebook>
+					</sheet>
+				<chatter/>
+				</form>
+			</field>
+		</record>
+
+		<record id="expense_tree_view" model="ir.ui.view">
+			<field name="name">expense.tree.view</field>
+			<field name="model">net.management.expense</field>
+			<field name="arch" type="xml">
+				<list decoration-info="state == 'draft'" decoration-success="state == 'paid'" decoration-warning="state == 'confirmed'" decoration-danger="state == 'cancelled'">
+					<field name="name"/>
+					<field name="expense_code"/>
+					<field name="category"/>
+					<field name="amount"/>
+					<field name="date"/>
+					<field name="state"/>
+					<field name="employee_id"/>
+				</list>
+			</field>
+		</record>
+
+		<record id="expense_search_view" model="ir.ui.view">
+			<field name="name">expense.search.view</field>
+			<field name="model">net.management.expense</field>
+			<field name="arch" type="xml">
+				<search>
+					<field name="name"/>
+					<field name="expense_code"/>
+					<field name="category"/>
+					<field name="employee_id"/>
+					<filter string="Nháp" name="draft" domain="[('state', '=', 'draft')]"/>
+					<filter string="Đã xác nhận" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+					<filter string="Đã thanh toán" name="paid" domain="[('state', '=', 'paid')]"/>
+					<filter string="Đã hủy" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+					<group expand="0" string="Group By">
+						<filter string="Danh mục" name="category" context="{'group_by': 'category'}"/>
+						<filter string="Trạng thái" name="state" context="{'group_by': 'state'}"/>
+						<filter string="Ngày chi" name="date" context="{'group_by': 'date'}"/>
+						<filter string="Người chi" name="employee_id" context="{'group_by': 'employee_id'}"/>
+					</group>
+				</search>
+			</field>
+		</record>
+</odoo>

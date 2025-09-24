@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+		<menuitem name="Quản lý Tiệm Net" id="net_root_menu" sequence="10"/>
+
+		<!-- Submenu Operations -->
+		<menuitem name="Hoạt động" id="operations_menu" parent="net_root_menu" sequence="10"/>
+
+		<record id="computer_action" model="ir.actions.act_window">
+			<field name="name">Máy tính</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">net.management.computer</field>
+			<field name="view_mode">list,form</field>
+		</record>
+		<menuitem name="Máy tính" id="computer_menu" parent="operations_menu" action="computer_action" sequence="10"/>
+
+		<record id="session_action" model="ir.actions.act_window">
+			<field name="name">Phiên sử dụng</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">net.management.session</field>
+			<field name="view_mode">list,form</field>
+		</record>
+		<menuitem name="Phiên sử dụng" id="session_menu" parent="operations_menu" action="session_action" sequence="20"/>
+
+		<!-- Submenu Services -->
+		<menuitem name="Dịch vụ" id="services_menu" parent="net_root_menu" sequence="20"/>
+
+		<record id="service_action" model="ir.actions.act_window">
+			<field name="name">Dịch vụ</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">net.management.service</field>
+			<field name="view_mode">list,form</field>
+		</record>
+		<menuitem name="Danh sách dịch vụ" id="service_menu" parent="services_menu" action="service_action" sequence="10"/>
+
+		<!-- Submenu Customers -->
+		<menuitem name="Khách hàng" id="customers_menu" parent="net_root_menu" sequence="30"/>
+
+		<record id="customer_action" model="ir.actions.act_window">
+			<field name="name">Khách hàng</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">net.management.customer</field>
+			<field name="view_mode">list,form</field>
+		</record>
+		<menuitem name="Danh sách khách hàng" id="customer_menu" parent="customers_menu" action="customer_action" sequence="10"/>
+
+		<!-- Submenu Employees -->
+		<menuitem name="Nhân viên" id="employees_menu" parent="net_root_menu" sequence="40"/>
+
+		<record id="employee_action" model="ir.actions.act_window">
+			<field name="name">Nhân viên</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">net.management.employee</field>
+			<field name="view_mode">list,form</field>
+		</record>
+		<menuitem name="Danh sách nhân viên" id="employee_menu" parent="employees_menu" action="employee_action" sequence="10"/>
+
+		<!-- Submenu Finance -->
+		<menuitem name="Tài chính" id="finance_menu" parent="net_root_menu" sequence="50"/>
+
+		<record id="expense_action" model="ir.actions.act_window">
+			<field name="name">Chi tiêu</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">net.management.expense</field>
+			<field name="view_mode">list,form</field>
+		</record>
+		<menuitem name="Chi tiêu" id="expense_menu" parent="finance_menu" action="expense_action" sequence="10"/>
+
+		<!-- Submenu Security -->
+		<menuitem name="An ninh" id="quan_li_tiem_net.security_menu" parent="net_root_menu" sequence="60" groups="quan_li_tiem_net.group_ql_tiem_net_manager,quan_li_tiem_net.group_ql_tiem_net_technician"/>
+
+		<record id="security_log_action" model="ir.actions.act_window">
+			<field name="name">Sự kiện an ninh</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">net.management.security.log</field>
+			<field name="view_mode">list,form</field>
+		</record>
+		<menuitem name="Sự kiện an ninh" id="quan_li_tiem_net.security_event_menu" parent="quan_li_tiem_net.security_menu" action="security_log_action" sequence="10" groups="quan_li_tiem_net.group_ql_tiem_net_manager,quan_li_tiem_net.group_ql_tiem_net_technician"/>
+
+		<record id="action_net_management_access_control" model="ir.actions.act_window">
+            <field name="name">Kiểm soát truy cập</field>
+            <field name="res_model">net.management.access.control</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <menuitem name="Kiểm soát truy cập" id="menu_net_management_access_control"
+                  parent="quan_li_tiem_net.security_menu"
+                  action="action_net_management_access_control" sequence="20" groups="quan_li_tiem_net.group_ql_tiem_net_manager,quan_li_tiem_net.group_ql_tiem_net_technician"/>
+
+        <record id="action_net_management_security_policy" model="ir.actions.act_window">
+            <field name="name">Chính sách bảo mật</field>
+            <field name="res_model">net.management.security.policy</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <menuitem name="Chính sách bảo mật" id="menu_net_management_security_policy"
+                  parent="quan_li_tiem_net.security_menu"
+                  action="action_net_management_security_policy" sequence="30" groups="quan_li_tiem_net.group_ql_tiem_net_manager,quan_li_tiem_net.group_ql_tiem_net_technician"/>
+
+</odoo>

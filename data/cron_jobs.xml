@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="ir_cron_create_daily_attendance" model="ir.cron">
+            <field name="name">Net Management: Create Daily Attendance Records</field>
+            <field name="model_id" ref="model_net_management_attendance"/>
+            <field name="state">code</field>
+            <field name="code">model.create_daily_attendance()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+</odoo>

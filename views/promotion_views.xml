@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="view_promotion_tree" model="ir.ui.view">
+            <field name="name">quan_li_tiem_net.promotion.tree</field>
+            <field name="model">quan_li_tiem_net.promotion</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Khuyến mãi">
+                    <field name="name"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="discount_percentage"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_promotion_form" model="ir.ui.view">
+            <field name="name">quan_li_tiem_net.promotion.form</field>
+            <field name="model">quan_li_tiem_net.promotion</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Khuyến mãi">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="discount_percentage"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_promotion" model="ir.actions.act_window">
+            <field name="name">Khuyến mãi</field>
+            <field name="res_model">quan_li_tiem_net.promotion</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Menu Item -->
+        <menuitem id="menu_promotion" name="Khuyến mãi" parent="quan_li_tiem_net.net_root_menu" action="action_promotion" sequence="60"/>
+</odoo>

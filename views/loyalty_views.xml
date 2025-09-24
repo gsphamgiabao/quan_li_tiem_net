@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Loyalty Program Views -->
+    <record id="loyalty_program_view_tree" model="ir.ui.view">
+        <field name="name">net.management.loyalty.program.tree</field>
+        <field name="model">net.management.loyalty.program</field>
+        <field name="arch" type="xml">
+            <list string="Chương trình khách hàng thân thiết">
+                <field name="name"/>
+                <field name="point_award_rate"/>
+                <field name="is_active"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="loyalty_program_view_form" model="ir.ui.view">
+        <field name="name">net.management.loyalty.program.form</field>
+        <field name="model">net.management.loyalty.program</field>
+        <field name="arch" type="xml">
+            <form string="Chương trình khách hàng thân thiết">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="point_award_rate"/>
+                            <field name="is_active"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Quy tắc đổi điểm">
+                            <field name="redemption_rules"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Loyalty Points Views -->
+    <record id="loyalty_points_view_tree" model="ir.ui.view">
+        <field name="name">net.management.loyalty.points.tree</field>
+        <field name="model">net.management.loyalty.points</field>
+        <field name="arch" type="xml">
+            <list string="Điểm khách hàng thân thiết">
+                <field name="customer_id"/>
+                <field name="points_earned"/>
+                <field name="points_redeemed"/>
+                <field name="transaction_date"/>
+                <field name="reason"/>
+                <field name="loyalty_program_id"/>
+                <field name="session_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="loyalty_points_view_form" model="ir.ui.view">
+        <field name="name">net.management.loyalty.points.form</field>
+        <field name="model">net.management.loyalty.points</field>
+        <field name="arch" type="xml">
+            <form string="Điểm khách hàng thân thiết">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="customer_id"/>
+                            <field name="loyalty_program_id"/>
+                            <field name="session_id"/>
+                        </group>
+                        <group>
+                            <field name="points_earned"/>
+                            <field name="points_redeemed"/>
+                            <field name="transaction_date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_loyalty_program" model="ir.actions.act_window">
+        <field name="name">Chương trình khách hàng thân thiết</field>
+        <field name="res_model">net.management.loyalty.program</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_loyalty_points" model="ir.actions.act_window">
+        <field name="name">Lịch sử điểm khách hàng</field>
+        <field name="res_model">net.management.loyalty.points</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem name="Khách hàng thân thiết" id="menu_loyalty_root" 
+              parent="net_root_menu" sequence="70"/>
+
+    <menuitem name="Chương trình" id="menu_loyalty_program" 
+              parent="menu_loyalty_root" action="action_loyalty_program" sequence="10"/>
+
+    <menuitem name="Lịch sử điểm" id="menu_loyalty_points" 
+              parent="menu_loyalty_root" action="action_loyalty_points" sequence="20"/>
+
+</odoo>

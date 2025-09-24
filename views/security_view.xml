@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+		<record id="security_log_form_view" model="ir.ui.view">
+			<field name="name">security.log.form.view</field>
+			<field name="model">net.management.security.log</field>
+			<field name="arch" type="xml">
+				<form>
+					<sheet>
+						<div class="oe_title">
+							<label for="action"/>
+							<h1>
+								<field name="action"/>
+							</h1>
+						</div>
+						<group>
+							<group>
+								<field name="model_name"/>
+								<field name="record_id"/>
+								<field name="record_name"/>
+								<field name="action_type"/>
+								<field name="severity"/>
+							</group>
+							<group>
+								<field name="user_id"/>
+								<field name="employee_id"/>
+								<field name="ip_address"/>
+								<field name="create_date" readonly="1"/>
+							</group>
+						</group>
+						<notebook>
+							<page string="Thay đổi dữ liệu">
+								<group>
+									<field name="old_values"/>
+									<field name="new_values"/>
+									<field name="changes_summary"/>
+								</group>
+							</page>
+						</notebook>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+		<record id="security_log_tree_view" model="ir.ui.view">
+			<field name="name">security.log.list.view</field>
+			<field name="model">net.management.security.log</field>
+			<field name="arch" type="xml">
+				<list decoration-danger="severity == 'critical'" decoration-warning="severity == 'high'" decoration-info="severity == 'medium'">
+					<field name="create_date"/>
+					<field name="action"/>
+					<field name="model_name"/>
+					<field name="record_name"/>
+					<field name="action_type"/>
+					<field name="user_id"/>
+					<field name="employee_id"/>
+					<field name="severity"/>
+				</list>
+			</field>
+		</record>
+
+		<record id="security_log_search_view" model="ir.ui.view">
+			<field name="name">security.log.search.view</field>
+			<field name="model">net.management.security.log</field>
+			<field name="arch" type="xml">
+				<search>
+					<field name="action"/>
+					<field name="model_name"/>
+					<field name="record_name"/>
+					<field name="user_id"/>
+					<field name="employee_id"/>
+					<filter string="Quan trọng" name="critical" domain="[('severity', '=', 'critical')]"/>
+					<filter string="Cao" name="high" domain="[('severity', '=', 'high')]"/>
+					<filter string="Trung bình" name="medium" domain="[('severity', '=', 'medium')]"/>
+					<filter string="Thấp" name="low" domain="[('severity', '=', 'low')]"/>
+					<group expand="0" string="Group By">
+						<filter string="Loại hành động" name="action_type" context="{'group_by': 'action_type'}"/>
+						<filter string="Model" name="model_name" context="{'group_by': 'model_name'}"/>
+						<filter string="Người thực hiện" name="user_id" context="{'group_by': 'user_id'}"/>
+						<filter string="Mức độ quan trọng" name="severity" context="{'group_by': 'severity'}"/>
+					</group>
+				</search>
+			</field>
+		</record>
+</odoo>

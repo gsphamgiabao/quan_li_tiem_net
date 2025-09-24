@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+		<record id="customer_form_view" model="ir.ui.view">
+			<field name="name">customer.form.view</field>
+			<field name="model">net.management.customer</field>
+			<field name="arch" type="xml">
+				<form>
+					<header>
+						<button name="action_upgrade_to_vip" type="object" string="Nâng cấp VIP" class="btn-primary" invisible="customer_type == 'vip'"/>
+						<button name="action_downgrade_to_regular" type="object" string="Hạ cấp thường" class="btn-secondary" invisible="customer_type != 'vip'"/>
+						<button name="action_view_sessions" type="object" string="Xem phiên sử dụng" class="btn-info"/>
+						<field name="customer_type" widget="statusbar" options="{'clickable': '1'}"/>
+					</header>
+					<sheet>
+						<div class="oe_title">
+							<label for="name"/>
+							<h1>
+								<field name="name" placeholder="Nhập tên khách hàng"/>
+							</h1>
+						</div>
+						<group>
+							<group>
+								<field name="phone"/>
+								<field name="email"/>
+								<field name="gender"/>
+								<field name="birth_date"/>
+							</group>
+							<group>
+								<field name="id_card"/>
+								<field name="registration_date"/>
+								<field name="total_sessions"/>
+								<field name="total_spent"/>
+							</group>
+						</group>
+						<group>
+							<field name="address"/>
+						</group>
+						<notebook>
+							<page string="Ghi chú">
+								<field name="notes"/>
+							</page>
+							<page string="Lịch sử sử dụng">
+								<field name="session_ids" readonly="1">
+									<list>
+										<field name="name"/>
+										<field name="computer_id"/>
+										<field name="start_time"/>
+										<field name="end_time"/>
+										<field name="duration"/>
+										<field name="total_amount"/>
+										<field name="state"/>
+									</list>
+								</field>
+							</page>
+						</notebook>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+		<record id="customer_list_view" model="ir.ui.view">
+			<field name="name">customer.list.view</field>
+			<field name="model">net.management.customer</field>
+			<field name="arch" type="xml">
+				<list>
+					<field name="name"/>
+					<field name="phone"/>
+					<field name="email"/>
+					<field name="customer_type" decoration-info="customer_type == 'vip'" decoration-success="customer_type == 'member'"/>
+					<field name="registration_date"/>
+					<field name="total_sessions"/>
+					<field name="total_spent"/>
+					<field name="last_visit"/>
+				</list>
+			</field>
+		</record>
+
+		<record id="customer_search_view" model="ir.ui.view">
+			<field name="name">customer.search.view</field>
+			<field name="model">net.management.customer</field>
+			<field name="arch" type="xml">
+				<search>
+					<field name="name"/>
+					<field name="phone"/>
+					<field name="email"/>
+					<field name="id_card"/>
+					<separator/>
+					<filter name="vip" string="VIP" domain="[('customer_type', '=', 'vip')]"/>
+					<filter name="member" string="Thành viên" domain="[('customer_type', '=', 'member')]"/>
+					<filter name="regular" string="Khách thường" domain="[('customer_type', '=', 'regular')]"/>
+					<separator/>
+					<filter name="high_spender" string="Khách hàng VIP" domain="[('total_spent', '>', 100000)]"/>
+					<group expand="0" string="Group By">
+						<filter name="group_type" string="Loại khách" context="{'group_by':'customer_type'}"/>
+						<filter name="group_gender" string="Giới tính" context="{'group_by':'gender'}"/>
+						<filter name="group_registration" string="Ngày đăng ký" context="{'group_by':'registration_date'}"/>
+					</group>
+				</search>
+			</field>
+		</record>
+</odoo>
